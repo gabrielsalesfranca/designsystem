@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Editorial Design System — Nomolos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    /* ── PAPER & INK ── */
+    --paper:#F4F2ED;
+    --paper-2:#EDEAE2;
+    --ink:#0E0E0C;
+    --ink-2:#1A1A18;
+    --muted:#6E6B63;
+    --muted-2:#9A968B;
+    --line:#1A1A18;
+    --line-soft:#D8D4CB;
+    --hl:#E9E4D8;
+
+    /* ── ACCENT (Terracotta) ── */
+    --accent:#C8451E;
+    --accent-2:#A53814;
+    --accent-soft:#E8B5A2;
+
+    /* ── EXTENDED ── */
+    --warm:#D4A574;
+    --sage:#8A9682;
+    --slate:#3A4048;
+    --rust:#8C3A1E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11"}
+  body{font-size:15px;line-height:1.55;letter-spacing:-0.005em}
+  .serif{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-0.01em}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:0.04em;text-transform:uppercase}
+  .container{max-width:1320px;margin:0 auto;padding:0 56px}
+
+  /* ── TOP BAR ── */
+  .topbar{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+  .topbar-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding:18px 56px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase}
+  .brand-mark{width:18px;height:18px;background:var(--ink);position:relative}
+  .brand-mark::after{content:"";position:absolute;inset:5px;background:var(--paper)}
+  .topbar-mid{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
+  .topbar-right{display:flex;justify-content:flex-end;gap:24px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase}
+  .topbar-right a{color:var(--ink);text-decoration:none;opacity:.55;transition:opacity .2s}
+  .topbar-right a:hover,.topbar-right a.active{opacity:1}
+
+  /* ── HERO ── */
+  .hero{padding:96px 0 80px;border-bottom:1px solid var(--line)}
+  .hero-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:64px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase}
+  .hero-meta div span{display:block;color:var(--muted);margin-bottom:6px}
+  .hero h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(72px,10vw,164px);line-height:.9;letter-spacing:-0.035em}
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+  .hero-sub{font-family:"Instrument Serif",serif;font-style:italic;font-size:26px;line-height:1.3;max-width:36ch;padding-bottom:18px}
+  .hero-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--ink);border-radius:999px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:48px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+
+  /* ── SECTION ── */
+  section.block{padding:96px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:grid;grid-template-columns:200px 1fr;gap:48px;margin-bottom:64px;align-items:start}
+  .sec-num{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);line-height:1.6}
+  .sec-title{font-family:"Instrument Serif",serif;font-size:clamp(40px,5vw,68px);line-height:1;letter-spacing:-0.02em}
+  .sec-title em{font-style:italic;color:var(--accent)}
+  .sec-lead{font-size:18px;line-height:1.5;max-width:62ch;margin-top:24px;color:var(--ink-2)}
+
+  /* ── PRINCIPLES ── */
+  .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+  .principle{padding:40px 28px 40px 0;border-right:1px solid var(--line-soft)}
+  .principle:last-child{border-right:0;padding-right:0}
+  .principle:not(:first-child){padding-left:28px}
+  .principle .p-num{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);margin-bottom:24px}
+  .principle h4{font-family:"Instrument Serif",serif;font-size:30px;line-height:1.05;letter-spacing:-0.015em;margin-bottom:14px}
+  .principle h4 em{font-style:italic;color:var(--accent)}
+  .principle p{font-size:14px;line-height:1.55;color:var(--ink-2)}
+
+  /* ── TYPE ── */
+  .type-spec{border-top:1px solid var(--line)}
+  .type-row{display:grid;grid-template-columns:200px 1fr 240px;gap:32px;padding:48px 0;border-bottom:1px solid var(--line-soft);align-items:end}
+  .type-row:last-child{border-bottom:1px solid var(--line)}
+  .type-meta{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);line-height:1.7}
+  .type-meta strong{display:block;color:var(--ink);font-weight:500;font-size:11px;margin-bottom:8px}
+  .type-spec-table{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);text-align:right;line-height:1.8}
+  .type-spec-table span{color:var(--ink)}
+  .display-1{font-family:"Instrument Serif",serif;font-size:140px;line-height:.9;letter-spacing:-0.035em}
+  .display-1 em{font-style:italic;color:var(--accent)}
+  .display-2{font-family:"Instrument Serif",serif;font-size:96px;line-height:.95;letter-spacing:-0.03em}
+  .display-2 em{font-style:italic;color:var(--accent)}
+  .h-1{font-family:"Instrument Serif",serif;font-size:64px;line-height:1;letter-spacing:-0.02em}
+  .h-2{font-family:"Instrument Serif",serif;font-size:42px;line-height:1.05;letter-spacing:-0.015em}
+  .h-3{font-family:"Instrument Serif",serif;font-size:28px;line-height:1.15;letter-spacing:-0.01em}
+  .body-l{font-size:18px;line-height:1.55}
+  .body-m{font-size:15px;line-height:1.6}
+  .caption{font-family:"JetBrains Mono",monospace;font-size:11px;line-height:1.5;letter-spacing:0.04em;text-transform:uppercase;color:var(--muted)}
+
+  /* ── ALPHABET / CHARSET ── */
+  .charset{margin-top:80px;padding:48px;background:var(--ink);color:var(--paper)}
+  .charset-label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(244,242,237,.5);margin-bottom:24px}
+  .charset-line{font-family:"Instrument Serif",serif;font-size:64px;line-height:1.05;letter-spacing:0;word-spacing:.05em}
+  .charset-line.italic{font-style:italic;color:var(--accent-soft)}
+  .charset-line.alt{font-family:"Inter",sans-serif;font-size:48px;letter-spacing:-0.02em;font-weight:400}
+
+  /* ── COLOR ── */
+  .palette-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+  .swatch{display:flex;flex-direction:column;border:1px solid var(--line)}
+  .swatch-color{aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:space-between;padding:24px;color:var(--paper)}
+  .swatch-color.light{color:var(--ink)}
+  .swatch-name{font-family:"Instrument Serif",serif;font-size:36px;line-height:1;letter-spacing:-0.015em}
+  .swatch-name em{font-style:italic}
+  .swatch-meta{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:end}
+  .swatch-info{padding:18px 24px;background:var(--paper);display:grid;grid-template-columns:1fr 1fr;gap:8px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)}
+  .swatch-info span{color:var(--ink)}
+
+  .ramp{margin-top:64px}
+  .ramp-row{display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line-soft)}
+  .ramp-row:last-child{border-bottom:1px solid var(--line)}
+  .ramp-label{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+  .ramp-label strong{display:block;color:var(--ink);font-weight:500;font-size:11px;margin-bottom:4px}
+  .ramp-track{display:grid;grid-template-columns:repeat(9,1fr);gap:0;height:48px}
+  .ramp-track div{display:flex;align-items:end;justify-content:center;padding:6px 0;font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:0.06em;color:rgba(255,255,255,.7)}
+
+  .pairings{margin-top:80px;border-top:1px solid var(--line)}
+  .pairing{padding:32px 0;border-bottom:1px solid var(--line-soft);display:grid;grid-template-columns:200px 1fr 1fr 1fr;gap:24px;align-items:center}
+  .pairing:last-child{border-bottom:1px solid var(--line)}
+  .pairing-label{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+  .pair-chip{height:48px;display:flex;align-items:center;justify-content:center;font-family:"Instrument Serif",serif;font-style:italic;font-size:18px;letter-spacing:-0.01em}
+
+  /* ── SPACING / GRID ── */
+  .spacing-grid{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:24px 0;border-bottom:1px solid var(--line-soft);align-items:center}
+  .spacing-grid:last-child{border-bottom:1px solid var(--line)}
+  .spacing-grid:first-of-type{border-top:1px solid var(--line)}
+  .sp-label{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+  .sp-label strong{display:block;color:var(--ink);font-weight:500;font-size:13px;margin-bottom:4px;font-family:"Instrument Serif",serif;font-style:italic;text-transform:none;letter-spacing:0}
+  .sp-bar{background:var(--ink);height:24px;display:flex;align-items:center;padding-left:8px;color:var(--paper);font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.06em}
+
+  .grid-demo{margin-top:64px;padding:32px;border:1px solid var(--line);background:var(--paper-2)}
+  .grid-demo-bars{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;height:240px}
+  .grid-demo-bars div{background:var(--accent);opacity:.18;display:flex;align-items:flex-end;justify-content:center;padding:8px 0;font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--ink)}
+  .grid-demo-label{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;display:flex;justify-content:space-between}
+
+  /* ── COMPONENTS ── */
+  .comp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
+  .comp-cell{padding:48px 32px 48px 0;border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .comp-cell:nth-child(2n){padding-right:0;padding-left:32px;border-right:0}
+  .comp-cell:nth-last-child(-n+2){border-bottom:0}
+  .comp-label{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:24px;display:flex;justify-content:space-between}
+  .comp-stage{padding:32px;background:var(--paper-2);border:1px solid var(--line-soft);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px;min-height:140px}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 24px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:all .2s}
+  .btn:hover{background:var(--accent);border-color:var(--accent)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+  .btn.accent{background:var(--accent);border-color:var(--accent)}
+  .btn.accent:hover{background:var(--accent-2);border-color:var(--accent-2)}
+  .btn.link{border:0;padding:8px 0;background:transparent;color:var(--ink);border-bottom:1px solid var(--ink);border-radius:0}
+  .btn.link:hover{background:transparent;color:var(--accent);border-color:var(--accent)}
+
+  /* Tag */
+  .tag{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase}
+  .tag.outline{border:1px solid var(--ink);color:var(--ink)}
+  .tag.fill{background:var(--ink);color:var(--paper)}
+  .tag.accent{background:var(--accent);color:var(--paper)}
+  .tag.soft{background:var(--hl);color:var(--ink)}
+
+  /* Card */
+  .ds-card{padding:24px;border:1px solid var(--line);background:var(--paper);max-width:340px}
+  .ds-card .ds-card-num{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.1em;color:var(--muted);margin-bottom:18px}
+  .ds-card h5{font-family:"Instrument Serif",serif;font-size:24px;line-height:1.1;letter-spacing:-0.015em;margin-bottom:10px}
+  .ds-card h5 em{font-style:italic;color:var(--accent)}
+  .ds-card p{font-size:13px;line-height:1.55;color:var(--ink-2)}
+
+  /* Quote / Pull */
+  .ds-pull{padding:32px;background:var(--ink);color:var(--paper);max-width:520px}
+  .ds-pull p{font-family:"Instrument Serif",serif;font-style:italic;font-size:22px;line-height:1.3}
+  .ds-pull p em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 60%, rgba(200,69,30,.25) 60%)}
+
+  /* Stat */
+  .ds-stat{display:grid;grid-template-columns:1fr 1fr;gap:32px;width:100%}
+  .ds-stat-cell{display:flex;flex-direction:column}
+  .ds-stat-num{font-family:"Instrument Serif",serif;font-size:64px;line-height:1;letter-spacing:-0.02em}
+  .ds-stat-num em{font-style:italic;color:var(--accent)}
+  .ds-stat-label{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+
+  /* Input */
+  .ds-input{display:flex;flex-direction:column;width:100%;max-width:400px}
+  .ds-input label{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .ds-input input{font-family:"Inter",sans-serif;font-size:16px;padding:12px 0;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);outline:none}
+  .ds-input input:focus{border-color:var(--accent)}
+
+  /* Nav row */
+  .ds-nav{display:flex;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);width:100%}
+  .ds-nav a{flex:1;padding:14px 0;text-align:center;text-decoration:none;color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;border-right:1px solid var(--line-soft);transition:all .2s}
+  .ds-nav a:last-child{border-right:0}
+  .ds-nav a:hover,.ds-nav a.active{background:var(--ink);color:var(--paper)}
+
+  /* Numbered list */
+  .ds-list{width:100%}
+  .ds-list-row{display:grid;grid-template-columns:60px 1fr auto;gap:16px;padding:12px 0;border-bottom:1px solid var(--line-soft);align-items:baseline;font-size:14px}
+  .ds-list-row:last-child{border-bottom:0}
+  .ds-list-row .li-idx{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted)}
+  .ds-list-row .li-name{font-family:"Instrument Serif",serif;font-size:18px}
+  .ds-list-row .li-meta{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em}
+
+  /* Marquee */
+  .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+  .marquee-track{display:flex;gap:64px;padding:24px 0;animation:slide 50s linear infinite;white-space:nowrap}
+  .marquee-track span{font-family:"Instrument Serif",serif;font-style:italic;font-size:32px;color:var(--ink);letter-spacing:-0.01em}
+  .marquee-track span em{color:var(--accent);font-style:italic}
+  .marquee-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;align-self:center;flex-shrink:0}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ── DO / DON'T ── */
+  .dodont{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px}
+  .dd-card{padding:32px;border:1px solid var(--line)}
+  .dd-card.do{background:var(--paper)}
+  .dd-card.dont{background:var(--ink);color:var(--paper)}
+  .dd-tag{display:inline-flex;align-items:center;gap:6px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:24px}
+  .dd-tag .ddot{width:8px;height:8px;background:var(--accent);border-radius:50%}
+  .dd-card.dont .dd-tag{color:rgba(244,242,237,.7)}
+  .dd-card h5{font-family:"Instrument Serif",serif;font-size:28px;line-height:1.1;letter-spacing:-0.015em;margin-bottom:16px}
+  .dd-card.do h5 em{font-style:italic;color:var(--accent)}
+  .dd-card.dont h5 em{font-style:italic;color:var(--accent-soft)}
+  .dd-card p{font-size:14px;line-height:1.55;opacity:.85}
+
+  /* ── BRAND IN USE / MOCKS ── */
+  .mock-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:0}
+  .mock{aspect-ratio:4/5;border:1px solid var(--line);position:relative;overflow:hidden}
+  .mock-1{background:var(--paper);padding:32px;display:flex;flex-direction:column;justify-content:space-between}
+  .mock-1 .m1-eyebrow{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
+  .mock-1 h6{font-family:"Instrument Serif",serif;font-size:56px;line-height:.95;letter-spacing:-0.025em}
+  .mock-1 h6 em{font-style:italic;color:var(--accent)}
+  .mock-1 .m1-foot{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+  .mock-2{background:var(--ink);color:var(--paper);padding:32px;display:flex;flex-direction:column;justify-content:space-between}
+  .mock-2 .num{font-family:"Instrument Serif",serif;font-size:140px;line-height:.9;letter-spacing:-0.04em;color:var(--accent)}
+  .mock-2 .num em{font-style:italic}
+  .mock-2 p{font-family:"Instrument Serif",serif;font-style:italic;font-size:22px;line-height:1.25;max-width:24ch}
+  .mock-3{background:var(--accent);color:var(--paper);padding:32px;display:flex;flex-direction:column;justify-content:space-between}
+  .mock-3 h6{font-family:"Instrument Serif",serif;font-size:48px;line-height:.95;letter-spacing:-0.02em}
+  .mock-3 h6 em{font-style:italic}
+  .mock-3 .m3-meta{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;opacity:.85}
+  .mock-4{background:var(--paper-2);padding:0;display:flex;flex-direction:column}
+  .mock-4-img{flex:1;background:linear-gradient(135deg, var(--warm) 0%, var(--rust) 100%);display:flex;align-items:center;justify-content:center}
+  .mock-4-img .glyph{font-family:"Instrument Serif",serif;font-size:200px;line-height:1;color:var(--paper);font-style:italic}
+  .mock-4-foot{padding:24px;display:flex;justify-content:space-between;align-items:center}
+  .mock-4-foot h6{font-family:"Instrument Serif",serif;font-size:22px;line-height:1.1}
+  .mock-4-foot .mono{color:var(--muted)}
+
+  /* ── TOKENS / CSS ── */
+  .tokens{margin-top:0;background:var(--ink);color:var(--paper);padding:48px;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.7;letter-spacing:0.01em;overflow-x:auto}
+  .tokens .k{color:var(--accent-soft)}
+  .tokens .v{color:var(--paper)}
+  .tokens .c{color:var(--muted-2)}
+
+  /* ── FOOTER ── */
+  footer{padding:64px 0 40px;background:var(--ink);color:var(--paper)}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+  .foot-brand{font-family:"Instrument Serif",serif;font-size:48px;line-height:1;letter-spacing:-0.02em;color:var(--paper)}
+  .foot-brand em{font-style:italic;color:var(--accent)}
+  footer h5{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(244,242,237,.5);margin-bottom:18px}
+  footer p,footer a,footer li{font-size:14px;line-height:1.7;color:rgba(244,242,237,.85);text-decoration:none}
+  footer ul{list-style:none}
+  .foot-rule{height:1px;background:rgba(244,242,237,.15);margin:32px 0}
+  .foot-bot{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(244,242,237,.5)}
+
+  @media (max-width: 980px){
+    .container{padding:0 24px}
+    .topbar-inner{padding:14px 24px;grid-template-columns:1fr auto}
+    .topbar-mid,.topbar-right{display:none}
+    .hero-grid{grid-template-columns:1fr;gap:24px}
+    .hero-meta{grid-template-columns:repeat(2,1fr)}
+    .sec-head{grid-template-columns:1fr;gap:16px}
+    .principles{grid-template-columns:1fr}
+    .principle{border-right:0;border-bottom:1px solid var(--line-soft);padding:24px 0!important}
+    .type-row{grid-template-columns:1fr;gap:12px}
+    .type-spec-table{text-align:left}
+    .display-1{font-size:72px}.display-2{font-size:56px}.h-1{font-size:42px}.h-2{font-size:30px}.h-3{font-size:22px}
+    .charset-line{font-size:36px}
+    .charset-line.alt{font-size:28px}
+    .palette-grid{grid-template-columns:1fr}
+    .pairing{grid-template-columns:1fr;gap:8px}
+    .spacing-grid{grid-template-columns:1fr;gap:8px}
+    .comp-grid{grid-template-columns:1fr}
+    .comp-cell{border-right:0;padding:24px 0!important}
+    .mock-grid{grid-template-columns:1fr}
+    .dodont{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
+    .foot-brand{font-size:32px;grid-column:1 / -1}
+    .grid-demo-bars{grid-template-columns:repeat(6,1fr);height:160px}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span>Editorial Design System</span>
+    </div>
+    <div class="topbar-mid">[ v1.0 · Pessoal · 2026 ]</div>
+    <nav class="topbar-right">
+      <a href="#principios">01 Princípios</a>
+      <a href="#tipografia">02 Tipografia</a>
+      <a href="#cores">03 Cores</a>
+      <a href="#espaco">04 Espaço</a>
+      <a href="#componentes">05 Componentes</a>
+      <a href="#aplicacao">06 Aplicação</a>
+      <a href="#tokens">07 Tokens</a>
+    </nav>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-meta">
+      <div><span>Sistema</span>Editorial</div>
+      <div><span>Versão</span>1.0 · Pessoal</div>
+      <div><span>Família</span>Instrument · Inter · JetBrains</div>
+      <div><span>Atualizado</span>Maio · 2026</div>
+    </div>
+    <span class="hero-tag"><span class="dot"></span> Linguagem visual · Sistema vivo · Documentação</span>
+    <div class="hero-grid">
+      <h1>Um sistema<br/>editorial<br/><em>premium.</em></h1>
+      <p class="hero-sub">Tipografia, cor, ritmo e voz — destilados em uma linguagem que carrega autoridade sem precisar gritar. Para projetos sérios que merecem aparecer sérios.</p>
+    </div>
+  </div>
+</header>
+
+<!-- 01 PRINCÍPIOS -->
+<section class="block" id="principios">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-num">[ 01 / 07 ]<br/>Princípios</div>
+      <div>
+        <h2 class="sec-title">Quatro regras<br/>que <em>governam tudo.</em></h2>
+        <p class="sec-lead">A fundação. Antes de qualquer decisão visual, esses são os filtros que mantêm o sistema coerente — independente do projeto, do canal ou do conteúdo.</p>
+      </div>
+    </div>
+
+    <div class="principles">
+      <div class="principle">
+        <div class="p-num">→ 01</div>
+        <h4><em>Silêncio</em> antes de barulho</h4>
+        <p>Espaço em branco é argumento. Quanto mais respiro, mais autoridade. Recuse o impulso de preencher.</p>
+      </div>
+      <div class="principle">
+        <div class="p-num">→ 02</div>
+        <h4>Tipografia <em>faz o trabalho</em></h4>
+        <p>Antes de cor, ilustração, ou ornamento — a tipografia carrega o tom. Hierarquia clara, escolhas comprometidas.</p>
+      </div>
+      <div class="principle">
+        <div class="p-num">→ 03</div>
+        <h4>Editorial, <em>não decorativo</em></h4>
+        <p>Cada elemento informa. Nada é enfeite. Se um detalhe não está dizendo algo, ele está atrapalhando.</p>
+      </div>
+      <div class="principle">
+        <div class="p-num">→ 04</div>
+        <h4>Acento <em>com intenção</em></h4>
+        <p>Cor é exclamação, não conversação. Use o terracota para guiar o olhar, jamais para decorar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Silêncio antes de barulho.</span><span class="marquee-dot"></span>
+    <span><em>Tipografia faz o trabalho.</em></span><span class="marquee-dot"></span>
+    <span>Editorial, não decorativo.</span><span class="marquee-dot"></span>
+    <span><em>Acento com intenção.</em></span><span class="marquee-dot"></span>
+    <span>Silêncio antes de barulho.</span><span class="marquee-dot"></span>
+    <span><em>Tipografia faz o trabalho.</em></span><span class="marquee-dot"></span>
+    <span>Editorial, não decorativo.</span><span class="marquee-dot"></span>
+    <span><em>Acento com intenção.</em></span><span class="marquee-dot"></span>
+  </div>
+</div>
+
+<!-- 02 TIPOGRAFIA -->
+<section class="block" id="tipografia">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-num">[ 02 / 07 ]<br/>Tipografia</div>
+      <div>
+        <h2 class="sec-title">Três famílias.<br/><em>Cada uma com função.</em></h2>
+        <p class="sec-lead">Instrument Serif para emoção e voz. Inter para clareza e leitura. JetBrains Mono para metadados, etiquetas e o tom técnico. Combinadas, criam contraste editorial sem ruído.</p>
+      </div>
+    </div>
+
+    <div class="type-spec">
+      <div class="type-row">
+        <div class="type-meta"><strong>Display 1</strong>Manchete editorial<br/>Hero · Capa · Manifesto</div>
+        <div class="display-1">Tipografia <em>fala.</em></div>
+        <div class="type-spec-table">
+          Família · <span>Instrument Serif</span><br/>
+          Peso · <span>Regular · Italic</span><br/>
+          Tamanho · <span>140 / 164px</span><br/>
+          Line-height · <span>0.9</span><br/>
+          Tracking · <span>−0.035em</span>
+        </div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta"><strong>Display 2</strong>Títulos de seção<br/>Pull quotes</div>
+        <div class="display-2">Antes da <em>resposta.</em></div>
+        <div class="type-spec-table">
+          Família · <span>Instrument Serif</span><br/>
+          Peso · <span>Regular · Italic</span><br/>
+          Tamanho · <span>96px</span><br/>
+          Line-height · <span>0.95</span><br/>
+          Tracking · <span>−0.03em</span>
+        </div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta"><strong>Heading 1</strong>Cabeçalhos primários</div>
+        <div class="h-1">Hierarquia clara <em>sempre.</em></div>
+        <div class="type-spec-table">
+          Família · <span>Instrument Serif</span><br/>
+          Tamanho · <span>64px</span><br/>
+          Line-height · <span>1.0</span><br/>
+          Tracking · <span>−0.02em</span>
+        </div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta"><strong>Heading 2</strong>Sub-seções e cards</div>
+        <div class="h-2">Algo <em>importa.</em></div>
+        <div class="type-spec-table">
+          Família · <span>Instrument Serif</span><br/>
+          Tamanho · <span>42px</span><br/>
+          Line-height · <span>1.05</span><br/>
+          Tracking · <span>−0.015em</span>
+        </div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta"><strong>Heading 3</strong>Componentes menores</div>
+        <div class="h-3">Detalhes <em>contam história.</em></div>
+        <div class="type-spec-table">
+          Família · <span>Instrument Serif</span><br/>
+          Tamanho · <span>28px</span><br/>
+          Line-height · <span>1.15</span><br/>
+          Tracking · <span>−0.01em</span>
+        </div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta"><strong>Body Large</strong>Lead, intros, parágrafos importantes</div>
+        <div class="body-l" style="max-width:60ch">Espaço em branco é argumento. Tipografia carrega o tom antes de qualquer cor. Cada elemento existe porque informa — não porque decora.</div>
+        <div class="type-spec-table">
+          Família · <span>Inter</span><br/>
+          Peso · <span>400</span><br/>
+          Tamanho · <span>18px</span><br/>
+          Line-height · <span>1.55</span><br/>
+          Tracking · <span>−0.005em</span>
+        </div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta"><strong>Body</strong>Corpo de texto padrão</div>
+        <div class="body-m" style="max-width:60ch">Esta é a fundação. A maior parte do texto cai aqui — descrições, parágrafos, conteúdo de cards. Inter em 15 pixels com line-height de 1.6 garante leitura confortável em qualquer densidade.</div>
+        <div class="type-spec-table">
+          Família · <span>Inter</span><br/>
+          Peso · <span>400</span><br/>
+          Tamanho · <span>15px</span><br/>
+          Line-height · <span>1.6</span>
+        </div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta"><strong>Caption / Mono</strong>Etiquetas, metadados, ruído técnico</div>
+        <div class="caption">[ 04 / 07 ] · Caption · Eyebrow · Mono caps</div>
+        <div class="type-spec-table">
+          Família · <span>JetBrains Mono</span><br/>
+          Peso · <span>500</span><br/>
+          Tamanho · <span>11px</span><br/>
+          Tracking · <span>+0.12em</span><br/>
+          Caso · <span>UPPERCASE</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charset -->
+    <div class="charset">
+      <div class="charset-label">→ Charset · Instrument Serif Regular</div>
+      <div class="charset-line">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+      <div class="charset-line">abcdefghijklmnopqrstuvwxyz</div>
+      <div class="charset-line">0 1 2 3 4 5 6 7 8 9 — & ? ! / .</div>
+      <div class="charset-label" style="margin-top:32px">→ Italic · O acento da voz</div>
+      <div class="charset-line italic">A história não está no que você diz. Está no como.</div>
+      <div class="charset-label" style="margin-top:32px">→ Inter Regular · Texto operacional</div>
+      <div class="charset-line alt">A clareza não é estética — é responsabilidade.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 CORES -->
+<section class="block" id="cores">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-num">[ 03 / 07 ]<br/>Cores</div>
+      <div>
+        <h2 class="sec-title">Papel, tinta,<br/>e <em>uma exclamação.</em></h2>
+        <p class="sec-lead">A paleta é monocromática por definição. Papel quente, tinta quase preta, terracota como único acento. As cores estendidas servem apenas a contextos secundários — gráficos, ilustrações, categorias.</p>
+      </div>
+    </div>
+
+    <!-- Primary swatches -->
+    <div class="palette-grid">
+      <div class="swatch">
+        <div class="swatch-color light" style="background:#F4F2ED">
+          <div class="swatch-name">Paper</div>
+          <div class="swatch-meta"><span>Primary · Surface</span><span>01</span></div>
+        </div>
+        <div class="swatch-info">
+          <div>HEX · <span>#F4F2ED</span></div>
+          <div>RGB · <span>244 242 237</span></div>
+          <div>OKLCH · <span>0.95 0.01 80</span></div>
+          <div>Uso · <span>Background base</span></div>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="background:#0E0E0C">
+          <div class="swatch-name">Ink</div>
+          <div class="swatch-meta"><span>Primary · Text</span><span>02</span></div>
+        </div>
+        <div class="swatch-info">
+          <div>HEX · <span>#0E0E0C</span></div>
+          <div>RGB · <span>14 14 12</span></div>
+          <div>OKLCH · <span>0.13 0 0</span></div>
+          <div>Uso · <span>Texto · Linhas</span></div>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="background:#C8451E">
+          <div class="swatch-name"><em>Terracotta</em></div>
+          <div class="swatch-meta"><span>Accent · Único acento</span><span>03</span></div>
+        </div>
+        <div class="swatch-info">
+          <div>HEX · <span>#C8451E</span></div>
+          <div>RGB · <span>200 69 30</span></div>
+          <div>OKLCH · <span>0.55 0.18 35</span></div>
+          <div>Uso · <span>Itálico · CTA · Hilight</span></div>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color light" style="background:#E9E4D8">
+          <div class="swatch-name">Highlight</div>
+          <div class="swatch-meta"><span>Soft · Marca-texto</span><span>04</span></div>
+        </div>
+        <div class="swatch-info">
+          <div>HEX · <span>#E9E4D8</span></div>
+          <div>RGB · <span>233 228 216</span></div>
+          <div>OKLCH · <span>0.91 0.02 80</span></div>
+          <div>Uso · <span>Background suave</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ramp -->
+    <div class="ramp">
+      <div class="caption" style="margin-bottom:16px;color:var(--muted)">→ Escalas neutras · Tons de papel e tinta</div>
+
+      <div class="ramp-row">
+        <div class="ramp-label"><strong>Paper Ramp</strong>Backgrounds e superfícies</div>
+        <div class="ramp-track">
+          <div style="background:#FAF9F5">50</div>
+          <div style="background:#F4F2ED">100</div>
+          <div style="background:#EDEAE2">200</div>
+          <div style="background:#E0DCD0">300</div>
+          <div style="background:#D8D4CB">400</div>
+          <div style="background:#B8B2A4">500</div>
+          <div style="background:#9A968B">600</div>
+          <div style="background:#6E6B63">700</div>
+          <div style="background:#3F3D38">800</div>
+        </div>
+      </div>
+
+      <div class="ramp-row">
+        <div class="ramp-label"><strong>Terracotta Ramp</strong>Acento · Variantes</div>
+        <div class="ramp-track">
+          <div style="background:#FAEEE7">50</div>
+          <div style="background:#F0CFBE">100</div>
+          <div style="background:#E8B5A2">200</div>
+          <div style="background:#DC8062">300</div>
+          <div style="background:#C8451E">400</div>
+          <div style="background:#A53814">500</div>
+          <div style="background:#8C3A1E">600</div>
+          <div style="background:#6E2A11">700</div>
+          <div style="background:#4A1C0B">800</div>
+        </div>
+      </div>
+
+      <div class="ramp-row">
+        <div class="ramp-label"><strong>Extended</strong>Cores secundárias · Categorização</div>
+        <div class="ramp-track" style="grid-template-columns:repeat(4,1fr)">
+          <div style="background:#D4A574">Warm</div>
+          <div style="background:#8A9682">Sage</div>
+          <div style="background:#3A4048">Slate</div>
+          <div style="background:#8C3A1E">Rust</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pairings -->
+    <div class="pairings">
+      <div class="caption" style="padding:32px 0 16px;color:var(--muted)">→ Pareamentos aprovados · Sempre testar contraste</div>
+      <div class="pairing">
+        <div class="pairing-label">Paper · Ink</div>
+        <div class="pair-chip" style="background:#F4F2ED;color:#0E0E0C">Aa <em>Editorial</em></div>
+        <div class="pair-chip" style="background:#F4F2ED;color:#6E6B63">Aa Muted</div>
+        <div class="pair-chip" style="background:#F4F2ED;color:#C8451E">Aa <em>Accent</em></div>
+      </div>
+      <div class="pairing">
+        <div class="pairing-label">Ink · Paper</div>
+        <div class="pair-chip" style="background:#0E0E0C;color:#F4F2ED">Aa <em>Inverso</em></div>
+        <div class="pair-chip" style="background:#0E0E0C;color:#9A968B">Aa Muted</div>
+        <div class="pair-chip" style="background:#0E0E0C;color:#E8B5A2">Aa <em>Soft</em></div>
+      </div>
+      <div class="pairing">
+        <div class="pairing-label">Terracotta · Paper</div>
+        <div class="pair-chip" style="background:#C8451E;color:#F4F2ED">Aa <em>Statement</em></div>
+        <div class="pair-chip" style="background:#FAEEE7;color:#8C3A1E">Aa Soft bg</div>
+        <div class="pair-chip" style="background:#C8451E;color:#0E0E0C">Aa <em>Inverso</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 ESPAÇO -->
+<section class="block" id="espaco">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-num">[ 04 / 07 ]<br/>Espaço & Grid</div>
+      <div>
+        <h2 class="sec-title">O ritmo<br/><em>vem do espaço.</em></h2>
+        <p class="sec-lead">Escala de espaçamento baseada em múltiplos de 8. Grid de 12 colunas com gutter generoso. Margens fartas garantem o respiro editorial — cortar espaço é cortar autoridade.</p>
+      </div>
+    </div>
+
+    <!-- Spacing scale -->
+    <div class="caption" style="color:var(--muted);margin-bottom:8px">→ Escala de espaçamento</div>
+    <div class="spacing-grid">
+      <div class="sp-label"><strong>2xs</strong>4px</div>
+      <div><div class="sp-bar" style="width:4px"></div></div>
+    </div>
+    <div class="spacing-grid">
+      <div class="sp-label"><strong>xs</strong>8px</div>
+      <div><div class="sp-bar" style="width:8px"></div></div>
+    </div>
+    <div class="spacing-grid">
+      <div class="sp-label"><strong>sm</strong>16px</div>
+      <div><div class="sp-bar" style="width:16px">16</div></div>
+    </div>
+    <div class="spacing-grid">
+      <div class="sp-label"><strong>md</strong>24px</div>
+      <div><div class="sp-bar" style="width:24px">24</div></div>
+    </div>
+    <div class="spacing-grid">
+      <div class="sp-label"><strong>lg</strong>32px</div>
+      <div><div class="sp-bar" style="width:32px">32</div></div>
+    </div>
+    <div class="spacing-grid">
+      <div class="sp-label"><strong>xl</strong>48px</div>
+      <div><div class="sp-bar" style="width:48px">48</div></div>
+    </div>
+    <div class="spacing-grid">
+      <div class="sp-label"><strong>2xl</strong>64px</div>
+      <div><div class="sp-bar" style="width:64px">64</div></div>
+    </div>
+    <div class="spacing-grid">
+      <div class="sp-label"><strong>3xl</strong>96px · Section</div>
+      <div><div class="sp-bar" style="width:96px">96</div></div>
+    </div>
+    <div class="spacing-grid">
+      <div class="sp-label"><strong>4xl</strong>160px · Hero</div>
+      <div><div class="sp-bar" style="width:160px">160</div></div>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid-demo">
+      <div class="grid-demo-label">
+        <span>→ Grid · 12 colunas · Gutter 16px · Container 1320px</span>
+        <span>Margem 56px (desktop) · 24px (mobile)</span>
+      </div>
+      <div class="grid-demo-bars">
+        <div>01</div><div>02</div><div>03</div><div>04</div><div>05</div><div>06</div>
+        <div>07</div><div>08</div><div>09</div><div>10</div><div>11</div><div>12</div>
+      </div>
+    </div>
+
+    <!-- Editorial layouts -->
+    <div style="margin-top:80px">
+      <div class="caption" style="color:var(--muted);margin-bottom:24px">→ Padrões de layout editorial</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px">
+        <div style="aspect-ratio:1;border:1px solid var(--line);background:var(--paper-2);padding:16px;display:flex;flex-direction:column">
+          <div style="height:6px;background:var(--ink);width:30%;margin-bottom:auto"></div>
+          <div style="font-family:'Instrument Serif',serif;font-size:36px;line-height:.9">2 col<br/><em>split</em></div>
+          <div style="height:1px;background:var(--ink);margin-top:auto"></div>
+          <div class="caption" style="margin-top:8px;color:var(--muted);font-size:9px">Texto + média</div>
+        </div>
+        <div style="aspect-ratio:1;border:1px solid var(--line);background:var(--paper-2);padding:16px;display:grid;grid-template-columns:200px 1fr;gap:8px">
+          <div style="background:var(--line-soft)"></div>
+          <div style="display:flex;flex-direction:column">
+            <div style="height:6px;background:var(--ink);width:50%;margin-bottom:8px"></div>
+            <div style="font-family:'Instrument Serif',serif;font-size:24px;line-height:.95;margin-bottom:auto">Asym <em>3:7</em></div>
+            <div class="caption" style="color:var(--muted);font-size:9px">Sidebar + main</div>
+          </div>
+        </div>
+        <div style="aspect-ratio:1;border:1px solid var(--line);background:var(--paper-2);padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+          <div style="font-family:'Instrument Serif',serif;font-size:48px;line-height:.9">Center<br/><em>hold</em></div>
+          <div class="caption" style="margin-top:16px;color:var(--muted);font-size:9px">Manifesto · Statement</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 COMPONENTES -->
+<section class="block" id="componentes">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-num">[ 05 / 07 ]<br/>Componentes</div>
+      <div>
+        <h2 class="sec-title">Peças<br/>que <em>se repetem.</em></h2>
+        <p class="sec-lead">Os blocos do sistema. Botões, tags, cards, navegação, inputs, listas — desenhados para serem mínimos por padrão e expressivos quando necessário.</p>
+      </div>
+    </div>
+
+    <div class="comp-grid">
+      <div class="comp-cell">
+        <div class="comp-label"><span>→ Botões</span><span>Primary · Ghost · Accent · Link</span></div>
+        <div class="comp-stage">
+          <a class="btn">Primary →</a>
+          <a class="btn ghost">Ghost →</a>
+          <a class="btn accent">Accent →</a>
+          <a class="btn link">Link inline →</a>
+        </div>
+      </div>
+
+      <div class="comp-cell">
+        <div class="comp-label"><span>→ Tags & Etiquetas</span><span>4 estilos</span></div>
+        <div class="comp-stage">
+          <span class="tag outline"><span class="dot"></span>Outline</span>
+          <span class="tag fill"><span class="dot" style="background:var(--paper)"></span>Filled</span>
+          <span class="tag accent"><span class="dot" style="background:var(--paper)"></span>Accent</span>
+          <span class="tag soft">Soft · highlight</span>
+        </div>
+      </div>
+
+      <div class="comp-cell">
+        <div class="comp-label"><span>→ Card editorial</span><span>Padrão</span></div>
+        <div class="comp-stage">
+          <div class="ds-card">
+            <div class="ds-card-num">[ 01 ] · Achado</div>
+            <h5>Algo importa <em>agora.</em></h5>
+            <p>Cards seguem a mesma estrutura: numeração mono, título serif com itálico de acento, corpo em Inter. Densidade controlada.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-cell">
+        <div class="comp-label"><span>→ Pull quote</span><span>Bloco escuro</span></div>
+        <div class="comp-stage">
+          <div class="ds-pull">
+            <p>Tipografia carrega o tom antes de qualquer cor. <em>Use o acento com intenção.</em></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-cell">
+        <div class="comp-label"><span>→ Estatística</span><span>Número editorial</span></div>
+        <div class="comp-stage">
+          <div class="ds-stat">
+            <div class="ds-stat-cell">
+              <div class="ds-stat-num">500<em>+</em></div>
+              <div class="ds-stat-label">Clientes ativos</div>
+            </div>
+            <div class="ds-stat-cell">
+              <div class="ds-stat-num"><em>74%</em></div>
+              <div class="ds-stat-label">Iniciativa ativa</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-cell">
+        <div class="comp-label"><span>→ Input</span><span>Linha · sem caixa</span></div>
+        <div class="comp-stage">
+          <div class="ds-input">
+            <label>Email · subscribe</label>
+            <input type="email" placeholder="você@dominio.com" />
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-cell">
+        <div class="comp-label"><span>→ Navegação horizontal</span><span>Cap. UPPERCASE mono</span></div>
+        <div class="comp-stage">
+          <div class="ds-nav">
+            <a href="#" class="active">Index</a>
+            <a href="#">Trabalho</a>
+            <a href="#">Estúdio</a>
+            <a href="#">Contato</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-cell">
+        <div class="comp-label"><span>→ Lista numerada</span><span>Tabela editorial</span></div>
+        <div class="comp-stage" style="align-items:flex-start">
+          <div class="ds-list">
+            <div class="ds-list-row"><span class="li-idx">01</span><span class="li-name">Princípios</span><span class="li-meta">04 itens</span></div>
+            <div class="ds-list-row"><span class="li-idx">02</span><span class="li-name">Tipografia</span><span class="li-meta">8 estilos</span></div>
+            <div class="ds-list-row"><span class="li-idx">03</span><span class="li-name">Cores</span><span class="li-meta">4 + 9 ramps</span></div>
+            <div class="ds-list-row"><span class="li-idx">04</span><span class="li-name">Espaço</span><span class="li-meta">9 tokens</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Do / Don't -->
+    <div style="margin-top:80px">
+      <div class="caption" style="color:var(--muted);margin-bottom:8px">→ Do · Don't</div>
+      <div class="dodont">
+        <div class="dd-card do">
+          <div class="dd-tag"><span class="ddot"></span> Do</div>
+          <h5>Itálico só para <em>uma palavra</em> ou expressão curta — nunca para frase inteira.</h5>
+          <p>O acento serve para guiar o olhar a um ponto. Itálico em parágrafo inteiro vira ruído.</p>
+        </div>
+        <div class="dd-card dont">
+          <div class="dd-tag"><span class="ddot"></span> Don't</div>
+          <h5>Não use o terracota para <em>blocos grandes</em> ou backgrounds extensos.</h5>
+          <p>O acento perde força quando saturado. Reserve para títulos curtos, CTAs, e detalhes de hierarquia.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 APLICAÇÃO -->
+<section class="block" id="aplicacao">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-num">[ 06 / 07 ]<br/>Aplicação</div>
+      <div>
+        <h2 class="sec-title">O sistema<br/><em>em uso.</em></h2>
+        <p class="sec-lead">Quatro mocks rápidos demonstrando como os mesmos elementos formam linguagens distintas — capa editorial, pull-quote em escuro, banner de campanha, e card visual.</p>
+      </div>
+    </div>
+
+    <div class="mock-grid">
+      <div class="mock mock-1">
+        <div class="m1-eyebrow">[ Editorial · Capa ]</div>
+        <h6>O silêncio<br/>é <em>argumento.</em></h6>
+        <div class="m1-foot">
+          <span>Vol. 01 · 2026</span>
+          <span>Nomolos →</span>
+        </div>
+      </div>
+
+      <div class="mock mock-2">
+        <div class="num">86<em>%</em></div>
+        <p>"dos consumidores B2B pagam mais por marcas em que <em>confiam.</em>"</p>
+        <div class="m1-foot" style="color:rgba(244,242,237,.5);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase">
+          <span>— Kantar 2025</span>
+          <span>Stat 04 / 06</span>
+        </div>
+      </div>
+
+      <div class="mock mock-3">
+        <div class="m3-meta">[ Campanha · Statement ]</div>
+        <h6>Fechar<br/>o gap<br/>entre o que<br/>se entrega<br/><em>e o que</em><br/><em>se diz.</em></h6>
+        <div class="m3-meta">→ Saiba mais</div>
+      </div>
+
+      <div class="mock mock-4">
+        <div class="mock-4-img">
+          <span class="glyph">N</span>
+        </div>
+        <div class="mock-4-foot">
+          <h6>Estúdio<br/><em>editorial</em></h6>
+          <span class="mono">001 / 24</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 TOKENS -->
+<section class="block" id="tokens">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-num">[ 07 / 07 ]<br/>Tokens · CSS</div>
+      <div>
+        <h2 class="sec-title">Variáveis<br/><em>prontas para uso.</em></h2>
+        <p class="sec-lead">Copia e cola. Todas as decisões deste sistema condensadas em variáveis CSS. Importe no início do projeto e o resto se resolve por composição.</p>
+      </div>
+    </div>
+
+    <pre class="tokens"><span class="c">/* Editorial Design System · v1.0 */</span>
+:root {
+  <span class="c">/* ── PAPER &amp; INK ─────────────────── */</span>
+  <span class="k">--paper</span>:        <span class="v">#F4F2ED</span>;  <span class="c">/* surface base */</span>
+  <span class="k">--paper-2</span>:      <span class="v">#EDEAE2</span>;  <span class="c">/* surface alt */</span>
+  <span class="k">--ink</span>:          <span class="v">#0E0E0C</span>;  <span class="c">/* texto / linhas */</span>
+  <span class="k">--ink-2</span>:        <span class="v">#1A1A18</span>;
+  <span class="k">--muted</span>:        <span class="v">#6E6B63</span>;  <span class="c">/* texto secundário */</span>
+  <span class="k">--muted-2</span>:      <span class="v">#9A968B</span>;
+  <span class="k">--line</span>:         <span class="v">#1A1A18</span>;
+  <span class="k">--line-soft</span>:    <span class="v">#D8D4CB</span>;
+  <span class="k">--hl</span>:           <span class="v">#E9E4D8</span>;  <span class="c">/* marca-texto */</span>
+
+  <span class="c">/* ── ACCENT (Terracotta) ──────────── */</span>
+  <span class="k">--accent</span>:       <span class="v">#C8451E</span>;
+  <span class="k">--accent-2</span>:     <span class="v">#A53814</span>;
+  <span class="k">--accent-soft</span>:  <span class="v">#E8B5A2</span>;
+
+  <span class="c">/* ── EXTENDED ─────────────────────── */</span>
+  <span class="k">--warm</span>:         <span class="v">#D4A574</span>;
+  <span class="k">--sage</span>:         <span class="v">#8A9682</span>;
+  <span class="k">--slate</span>:        <span class="v">#3A4048</span>;
+  <span class="k">--rust</span>:         <span class="v">#8C3A1E</span>;
+
+  <span class="c">/* ── TYPE ─────────────────────────── */</span>
+  <span class="k">--font-serif</span>:   <span class="v">"Instrument Serif", serif</span>;
+  <span class="k">--font-sans</span>:    <span class="v">"Inter", system-ui, sans-serif</span>;
+  <span class="k">--font-mono</span>:    <span class="v">"JetBrains Mono", ui-monospace, monospace</span>;
+
+  <span class="c">/* ── SPACING ──────────────────────── */</span>
+  <span class="k">--sp-2xs</span>:       <span class="v">4px</span>;
+  <span class="k">--sp-xs</span>:        <span class="v">8px</span>;
+  <span class="k">--sp-sm</span>:        <span class="v">16px</span>;
+  <span class="k">--sp-md</span>:        <span class="v">24px</span>;
+  <span class="k">--sp-lg</span>:        <span class="v">32px</span>;
+  <span class="k">--sp-xl</span>:        <span class="v">48px</span>;
+  <span class="k">--sp-2xl</span>:       <span class="v">64px</span>;
+  <span class="k">--sp-3xl</span>:       <span class="v">96px</span>;   <span class="c">/* section */</span>
+  <span class="k">--sp-4xl</span>:       <span class="v">160px</span>;  <span class="c">/* hero */</span>
+
+  <span class="c">/* ── GRID ─────────────────────────── */</span>
+  <span class="k">--container</span>:    <span class="v">1320px</span>;
+  <span class="k">--gutter</span>:       <span class="v">16px</span>;
+  <span class="k">--margin</span>:       <span class="v">56px</span>;   <span class="c">/* desktop */</span>
+}</pre>
+
+    <div class="dodont" style="margin-top:48px">
+      <div class="dd-card do">
+        <div class="dd-tag"><span class="ddot"></span> Imports</div>
+        <h5><em>Google Fonts</em></h5>
+        <p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;color:var(--ink-2)">family=Instrument+Serif:ital@0;1<br/>family=Inter:wght@300;400;500;600;700<br/>family=JetBrains+Mono:wght@400;500</p>
+      </div>
+      <div class="dd-card do">
+        <div class="dd-tag"><span class="ddot"></span> Acessibilidade</div>
+        <h5>Contraste <em>verificado</em></h5>
+        <p>Paper · Ink → 17.4:1 (AAA)<br/>Paper · Muted → 5.1:1 (AA)<br/>Ink · Accent (em texto) → use 18px+ ou bold</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:160px 0;text-align:center;border-bottom:1px solid var(--line)">
+  <div class="container">
+    <h2 style="font-family:'Instrument Serif',serif;font-size:clamp(56px,8vw,128px);line-height:1.05;letter-spacing:-0.03em;max-width:14ch;margin:0 auto 80px;padding-bottom:8px">Um sistema é <em>um compromisso.</em></h2>
+    <p style="font-family:'Instrument Serif',serif;font-style:italic;font-size:22px;color:var(--muted);max-width:50ch;margin:0 auto 48px">Cada exceção enfraquece a regra. Cada vez que você segue a regra, o sistema fica mais forte.</p>
+    <a class="btn" style="display:inline-flex">Adotar o sistema →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Editorial<br/>Design <em>System</em></div>
+        <p style="margin-top:18px;max-width:38ch">Linguagem visual pessoal · Sistema vivo<br/>v1.0 · Maio de 2026</p>
+      </div>
+      <div>
+        <h5>Sistema</h5>
+        <ul>
+          <li><a href="#principios">01 Princípios</a></li>
+          <li><a href="#tipografia">02 Tipografia</a></li>
+          <li><a href="#cores">03 Cores</a></li>
+          <li><a href="#espaco">04 Espaço</a></li>
+          <li><a href="#componentes">05 Componentes</a></li>
+          <li><a href="#aplicacao">06 Aplicação</a></li>
+          <li><a href="#tokens">07 Tokens</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Stack</h5>
+        <ul>
+          <li>Instrument Serif</li>
+          <li>Inter</li>
+          <li>JetBrains Mono</li>
+          <li>OKLCH color</li>
+          <li>CSS variables</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Princípios</h5>
+        <ul>
+          <li>Silêncio antes de barulho</li>
+          <li>Tipografia faz o trabalho</li>
+          <li>Editorial, não decorativo</li>
+          <li>Acento com intenção</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-rule"></div>
+    <div class="foot-bot">
+      <span>© Pessoal · 2026</span>
+      <span>Sistema vivo · v1.0</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        const t = document.querySelector(id);
+        if (t) { e.preventDefault(); window.scrollTo({top: t.offsetTop - 70, behavior:'smooth'}); }
+      }
+    });
+  });
+  const links = [...document.querySelectorAll('.topbar-right a')];
+  const sections = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+  const onScroll = () => {
+    const y = window.scrollY + 120;
+    let active = null;
+    sections.forEach((s,i) => { if (s.offsetTop <= y) active = i; });
+    links.forEach(l => l.classList.remove('active'));
+    if (active != null) links[active].classList.add('active');
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+</script>
+</body>
+</html>
